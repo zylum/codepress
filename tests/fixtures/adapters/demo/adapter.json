@@ -1,0 +1,15 @@
+{
+  "name": "demo",
+  "summary": "Optional publisher: daily CodePress aggregates as a stored record through Demo's REST API. Disabled by default.",
+  "publish": {
+    "module": "publisher.py",
+    "contract": 10,
+    "endpoints": {
+      "send": "POST /records",
+      "readback": "GET /record",
+      "preflight": "GET /health"
+    },
+    "never": ["/unrelated-a", "/overwrite", "/unrelated-b"],
+    "forbidden_key_envs": ["DEMO_OWNER_KEY", "DEMO_OWNER_KEYS"]
+  }
+}

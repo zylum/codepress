@@ -1,0 +1,206 @@
+$ init
+CodePress init v0.5.0
+
+→ Bootstrapping CodePress structure...
+→ Copying system files (bundled)...
+
+✓ CodePress v0.5.0 bootstrapped.
+
+Next steps:
+  1. Run 'codepress bootstrap' to configure your project
+  2. Or manually edit .codepress/system/codepress.md
+
+The bootstrap process will:
+  - Detect your project type (Python, TypeScript, etc.)
+  - Configure verification commands
+  - Define your Definition of Done
+  - Set up working style and team roles
+  - Run a verification dry run
+rc=0
+$ lint
+codepress lint — 0 galleys, 0 slugs, 0 structured signals
+
+Result: ✓ PASS — 0 warning(s)
+rc=0
+$ galley new walk
+✓ Galley 'walk' created at .codepress/product/galleys/walk/
+  Next: shape galley.md, then 'codepress galley move walk shaped'
+rc=0
+$ galley move walk shaped
+✗ Move [proposed] → [shaped] refused:
+
+    ✗ shape_complete: galley.md sections are not filled in: Problem (empty), Success (empty), Approach (empty), Acceptance Criteria (empty)
+        fix: Fill in the missing galley.md sections.
+
+  Satisfy the gates, or override with --force --reason "..." (records a waiver in review.md;
+  lint treats the waived gates as warnings — no --no-verify needed).
+rc=1
+$ galley move walk shaped
+✓ Galley 'walk' moved to [shaped]
+  ✓ Boards regenerated
+rc=0
+$ lint
+codepress lint — 1 galleys, 0 slugs, 0 structured signals
+
+Result: ✓ PASS — 0 warning(s)
+rc=0
+$ galley move walk building
+✗ Move [shaped] → [building] refused:
+
+    ✗ approved: not approved (missing approved_by, approved_on)
+        fix: Run `codepress galley approve <galley> --by <name>`.
+
+  Satisfy the gates, or override with --force --reason "..." (records a waiver in review.md;
+  lint treats the waived gates as warnings — no --no-verify needed).
+rc=1
+$ galley approve walk --by Marv
+✓ Galley 'walk' approved by Marv
+  Next: codepress galley move walk building
+rc=0
+$ galley move walk building
+✓ Galley 'walk' moved to [building]
+  ✓ Boards regenerated
+rc=0
+$ lint
+codepress lint — 1 galleys, 1 slugs, 0 structured signals
+  ⚠ [T002] .codepress/product/galleys/walk/galley.md: new galley created at 'building', skipping the lifecycle (start at proposed)
+
+Result: ✓ PASS — 1 warning(s)
+rc=0
+$ galley move walk verifying
+✗ Move [building] → [verifying] refused:
+
+    ✗ slugs_settled: slugs not closed or dropped: first (open)
+        fix: Close or drop the remaining slugs.
+    ✗ acs_ticked: 1 acceptance box(es) unticked: AC1
+        fix: Tick the criteria that are met, or record why the plan changed.
+    ✗ signals_present: review.md has no captured Signals
+        fix: Capture Signals in review.md (a galley that learned nothing is suspect).
+
+  Satisfy the gates, or override with --force --reason "..." (records a waiver in review.md;
+  lint treats the waived gates as warnings — no --no-verify needed).
+rc=1
+$ galley move walk verifying
+✗ Move [building] → [verifying] refused:
+
+    ✗ signals_present: review.md has no captured Signals
+        fix: Capture Signals in review.md (a galley that learned nothing is suspect).
+
+  Satisfy the gates, or override with --force --reason "..." (records a waiver in review.md;
+  lint treats the waived gates as warnings — no --no-verify needed).
+rc=1
+$ galley move walk verifying
+✓ Galley 'walk' moved to [verifying]
+  ✓ Boards regenerated
+rc=0
+$ lint
+codepress lint — 1 galleys, 1 slugs, 0 structured signals
+
+Result: ✓ PASS — 0 warning(s)
+rc=0
+$ galley move walk done
+✗ Move [verifying] → [done] refused:
+
+    ✗ evidence: review.md has no ## Evidence (cite commits, test runs, links)
+        fix: Cite the proof in review.md under "## Evidence".
+    ✗ independent_review: no completed ## Verdict block in review.md
+        fix: Have the verifier engine write "## Verdict" in review.md.
+    ✗ learned_md: learned.md is missing
+        fix: Write learned.md (what we learned; link the signals).
+
+  Satisfy the gates, or override with --force --reason "..." (records a waiver in review.md;
+  lint treats the waived gates as warnings — no --no-verify needed).
+rc=1
+$ galley move walk done
+✗ Move [verifying] → [done] refused:
+
+    ✗ independent_review: no completed ## Verdict block in review.md
+        fix: Have the verifier engine write "## Verdict" in review.md.
+    ✗ learned_md: learned.md is missing
+        fix: Write learned.md (what we learned; link the signals).
+
+  Satisfy the gates, or override with --force --reason "..." (records a waiver in review.md;
+  lint treats the waived gates as warnings — no --no-verify needed).
+rc=1
+$ galley move walk done
+✗ Move [verifying] → [done] refused:
+
+    ✗ learned_md: learned.md is missing
+        fix: Write learned.md (what we learned; link the signals).
+
+  Satisfy the gates, or override with --force --reason "..." (records a waiver in review.md;
+  lint treats the waived gates as warnings — no --no-verify needed).
+rc=1
+$ galley move walk done
+✗ Move [verifying] → [done] refused:
+
+    ✗ learned_md: learned.md has no content
+        fix: Write learned.md (what we learned; link the signals).
+
+  Satisfy the gates, or override with --force --reason "..." (records a waiver in review.md;
+  lint treats the waived gates as warnings — no --no-verify needed).
+rc=1
+$ galley move walk done
+✓ Galley 'walk' moved to [done]
+  ✓ Boards regenerated
+rc=0
+$ lint
+codepress lint — 1 galleys, 1 slugs, 0 structured signals
+
+Result: ✓ PASS — 0 warning(s)
+rc=0
+$ galley move walk building
+✗ Move [done] → [building] refused:
+
+  illegal transition done -> building (allowed from done: (none — terminal))
+
+  Satisfy the gates, or override with --force --reason "..." (records a waiver in review.md;
+  lint treats the waived gates as warnings — no --no-verify needed).
+rc=1
+$ status --json --galleys
+{
+  "generated": "<ts>",
+  "galleys": [
+    {
+      "id": "walk",
+      "dir": "walk",
+      "title": "[name]",
+      "status": "done",
+      "raw_status": "done",
+      "retired_status": false,
+      "legacy": false,
+      "domain": null,
+      "approved": true,
+      "slugs": {
+        "total": 1,
+        "open": 0,
+        "building": 0,
+        "closed": 1,
+        "dropped": 0
+      },
+      "acceptance": {
+        "total": 1,
+        "ticked": 1
+      },
+      "last_activity": "<ts>",
+      "days_since_activity": <n>,
+      "stalled": false,
+      "next_action": null,
+      "needs": "none",
+      "blocked_by": [],
+      "findings": {
+        "errors": 0,
+        "warnings": 0
+      }
+    }
+  ],
+  "summary": {
+    "by_status": {
+      "done": 1
+    },
+    "total": 1,
+    "needs_human": 0,
+    "stalled": 0
+  }
+}
+rc=0

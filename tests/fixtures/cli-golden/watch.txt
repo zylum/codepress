@@ -1,0 +1,8 @@
+CodePress watch — monitoring .codepress/product/ (every 1s)
+  Press Ctrl+C to stop.
+
+  create-galley  init-a    Initiative 'init-a' is approved — no Galley yet
+  review          g-build  Galley 'g-build' — all slugs complete, ready for review
+  split-galley  g-shaped  Galley 'g-shaped' is approved — no slugs yet
+  release+learn   g-verify  Galley 'g-verify' — review done, ready to release + learn + mark done
+exit=4

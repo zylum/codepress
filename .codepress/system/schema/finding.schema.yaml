@@ -1,0 +1,66 @@
+# Review finding v1 — read by `codepress lint` and lib/intelligence.py.
+#
+# A finding is one thing a reviewer (human, agent or test) found in a galley's work. Findings
+# live in an optional `## Findings` block of the galley's review.md, as a ```yaml list of
+# mappings. Reviews without the block lint clean. The category taxonomy is shared with
+# structured signals (signal.schema.yaml `category`), so the two recur together.
+#
+#   ## Findings
+#   ```yaml
+#   - id: F1
+#     source: agent
+#     reviewer: test-engineer
+#     severity: medium
+#     category: rework
+#     class: dedupe-missing
+#     slug: s1
+#     description: Usage was summed per line, not per message.
+#     evidence: tests/test_telemetry.sh::test_dedupe
+#     corrected: true
+#   ```
+
+fields:
+  id:
+    type: string
+    required: true
+    summary: Unique within the review, e.g. F1.
+  source:
+    type: enum
+    values: [human, agent, test]
+    required: true
+    summary: Who or what found it.
+  reviewer:
+    type: string
+    summary: The reviewer's identity — a person, an agent role, or a test suite.
+  severity:
+    type: enum
+    values: [low, medium, high, critical]
+    required: true
+  category:
+    type: enum
+    values: [cost, quality, security, architecture, rework, productivity, autonomy, reliability, human-intervention, agent-behaviour]
+    required: true
+  class:
+    type: string
+    summary: >
+      Kebab-case class so recurrences can be counted across galleys (same idea as a
+      signal's failure_class). Absent = grouped by category alone.
+  slug:
+    type: string
+    summary: The slug the finding is about, if any.
+  description:
+    type: string
+    required: true
+  evidence:
+    type: string
+    summary: What shows it — a test ref, a commit, a file and line.
+  corrected:
+    type: bool
+    summary: Fixed before the galley closed.
+  rework_cost:
+    type: string
+    summary: >
+      Cost of the rework, when cost records exist (CP05). Null until then — never 0.
+  recurrence:
+    type: int
+    summary: Times seen before, if the reviewer knows.

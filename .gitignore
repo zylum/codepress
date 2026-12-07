@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+Thumbs.db
+*.png
+
+# CodePress local
+cli/docs
+
+# Generated
+dist/
+node_modules/
+
+# Python bytecode (lint runs with -B, but never commit it)
+__pycache__/
+*.pyc
+
+# CodePress telemetry is local-only; shared/ is opt-in and committed
+.codepress/telemetry/*
+!.codepress/telemetry/shared/
+
+# CodePress's own working records stay local: galleys, reviews, signals,
+# knowledge and boards from building CodePress itself. The product ships
+# .codepress/system/ only (init and upgrade copy nothing else).
+.codepress/product/
+.codepress/knowledge/
+.codepress/views/
+.codepress/loop-events/
+.private/
+
+# Personal editor set-up
+.obsidian/

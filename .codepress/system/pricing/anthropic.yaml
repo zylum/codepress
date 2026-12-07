@@ -1,0 +1,90 @@
+# Pricing registry — Anthropic first-party API rates, USD per million tokens.
+#
+# Read by lib/costs.py. One file per provider; the file name is the `provider` value an
+# execution record carries. Versions are append-only: to correct or change a price, add a
+# new version (never edit a published one). A version applies to executions on or after
+# its `effective_from`; when two versions share a date, the later one in the list wins.
+# Executions already costed keep their record and `pricing_version`; repricing appends.
+#
+# Categories: input (uncached), output, cache_read, cache_write_5m, cache_write_1h.
+# Telemetry does not record the cache-write TTL, so cache creation is priced at the
+# 5-minute rate and the cost record says so in data_quality.
+#
+# Source of the 2026-11-03 version: the claude-api skill's model table (cached 2026-11-03)
+# and its prompt-caching economics (cache writes 1.25x input for 5 minutes, 2x for 1 hour).
+# Rates marked `derived` apply that published multiplier where the skill states no figure.
+# Not taken from memory. Confirm against https://platform.claude.com/docs/en/about-claude/pricing
+# before relying on them for billing.
+
+provider: anthropic
+currency: USD
+unit: per-million-tokens
+
+versions:
+  - pricing_version: anthropic-2026-11-03
+    effective_from: 2026-11-03
+    source: claude-api skill model table, cached 2026-11-03
+    models:
+      claude-fable-5-2:
+        input: 8.00
+        output: 40.00
+        cache_read: 0.20
+        cache_write_5m: 10.00
+        cache_write_1h: 16.00
+      claude-fable-5-1:
+        input: 10.00
+        output: 50.00
+        cache_read: 0.25
+        cache_write_5m: 12.50
+        cache_write_1h: 20.00
+        derived: [cache_write_5m, cache_write_1h]
+      claude-opus-5-5:
+        input: 4.00
+        output: 20.00
+        cache_read: 0.20
+        cache_write_5m: 5.00
+        cache_write_1h: 8.00
+        derived: [cache_write_5m, cache_write_1h]
+      claude-opus-5:
+        input: 5.00
+        output: 25.00
+        cache_read: 0.50
+        cache_write_5m: 6.25
+        cache_write_1h: 10.00
+        derived: [cache_read, cache_write_5m, cache_write_1h]
+      claude-opus-4-8:
+        input: 5.00
+        output: 25.00
+        cache_read: 0.50
+        cache_write_5m: 6.25
+        cache_write_1h: 10.00
+        derived: [cache_read, cache_write_5m, cache_write_1h]
+      claude-sonnet-5-5:
+        input: 2.00
+        output: 10.00
+        cache_read: 0.10
+        cache_write_5m: 2.50
+        cache_write_1h: 4.00
+        derived: [cache_write_5m, cache_write_1h]
+      claude-sonnet-5:
+        input: 2.00
+        output: 10.00
+        cache_read: 0.20
+        cache_write_5m: 2.50
+        cache_write_1h: 4.00
+        derived: [cache_read, cache_write_5m, cache_write_1h]
+      claude-haiku-5-5:
+        # Prompts up to 100K tokens; $0.50 / $2.50 beyond (not modelled: telemetry does not record prompt size).
+        input: 0.10
+        output: 0.50
+        cache_read: 0.01
+        cache_write_5m: 0.125
+        cache_write_1h: 0.20
+        derived: [cache_read, cache_write_5m, cache_write_1h]
+      claude-haiku-4-5:
+        input: 1.00
+        output: 5.00
+        cache_read: 0.10
+        cache_write_5m: 1.25
+        cache_write_1h: 2.00
+        derived: [cache_read, cache_write_5m, cache_write_1h]

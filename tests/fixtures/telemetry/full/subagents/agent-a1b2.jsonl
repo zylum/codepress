@@ -1,0 +1,2 @@
+{"type":"user","uuid":"s-u1","isSidechain":true,"agentId":"a1b2","timestamp":"2026-11-27T10:00:20.000Z","message":{"role":"user","content":"SENTINEL-SUBAGENT-PROMPT"}}
+{"type":"assistant","uuid":"s-a1","isSidechain":true,"agentId":"a1b2","timestamp":"2026-11-27T10:00:25.000Z","message":{"id":"msg_s1","model":"claude-haiku-5-5","role":"assistant","content":[{"type":"text","text":"SENTINEL-SUBAGENT-REPLY"}],"usage":{"input_tokens":7,"output_tokens":9,"cache_read_input_tokens":0,"cache_creation_input_tokens":11}}}

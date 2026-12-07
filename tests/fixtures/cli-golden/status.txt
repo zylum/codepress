@@ -1,0 +1,24 @@
+CodePress status
+
+  Version:  v0.5.0
+
+  Initiatives:  1
+  Galleys:
+    g-build  [building]
+    g-done  [done]
+    g-shaped  [shaped]
+    g-verify  [verifying]
+  Releases:  0
+
+  Knowledge:  0 patterns  |  0 signals  |  0 decisions
+
+  Pending actions:
+  create-galley  init-a    Initiative 'init-a' is approved — no Galley yet
+  review          g-build  Galley 'g-build' — all slugs complete, ready for review
+  split-galley  g-shaped  Galley 'g-shaped' is approved — no slugs yet
+  release+learn   g-verify  Galley 'g-verify' — review done, ready to release + learn + mark done
+
+  → Run 'codepress run' to execute the next pending action
+
+  ✓ Boards regenerated
+exit=0

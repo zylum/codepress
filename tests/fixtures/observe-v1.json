@@ -1,0 +1,769 @@
+{
+  "coverage": {
+    "complete": true,
+    "instances_expected": null,
+    "instances_present": null,
+    "missing": []
+  },
+  "data": {
+    "costs": [
+      {
+        "anomalies": [],
+        "basis": {
+          "actual": {
+            "amount": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "records": 0,
+            "token_quota": null
+          },
+          "estimated": {
+            "amount": 0.012,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "records": 1,
+            "token_quota": 1000
+          },
+          "missing": {
+            "records": 1,
+            "token_quota": null
+          },
+          "self-reported": {
+            "amount": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "records": 0,
+            "token_quota": null
+          }
+        },
+        "budget": {
+          "cost": null,
+          "tokens": null
+        },
+        "cache_savings": null,
+        "consumed": {
+          "amount": 0.012,
+          "from": {
+            "estimated": 1
+          },
+          "source": "telemetry",
+          "tokens": 1000
+        },
+        "currency": "USD",
+        "galley_id": "g-build",
+        "pricing_versions": [
+          "anthropic-2026-11-03"
+        ],
+        "sources": [
+          "executions.jsonl#ex2",
+          "executions.jsonl#ex3"
+        ]
+      },
+      {
+        "anomalies": [],
+        "basis": {
+          "actual": {
+            "amount": 0.204,
+            "cache_creation_tokens": 2000,
+            "cache_read_tokens": 50000,
+            "records": 1,
+            "token_quota": 10000
+          },
+          "estimated": {
+            "amount": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "records": 0,
+            "token_quota": null
+          },
+          "missing": {
+            "records": 0,
+            "token_quota": null
+          },
+          "self-reported": {
+            "amount": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "records": 0,
+            "token_quota": null
+          }
+        },
+        "budget": {
+          "cost": null,
+          "tokens": null
+        },
+        "cache_savings": 0.19,
+        "consumed": {
+          "amount": 0.204,
+          "from": {
+            "actual": 1
+          },
+          "source": "telemetry",
+          "tokens": 10000
+        },
+        "currency": "USD",
+        "galley_id": "g-done",
+        "pricing_versions": [
+          "anthropic-2026-11-03"
+        ],
+        "sources": [
+          "executions.jsonl#ex1"
+        ]
+      },
+      {
+        "anomalies": [],
+        "basis": {
+          "actual": {
+            "amount": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "records": 0,
+            "token_quota": null
+          },
+          "estimated": {
+            "amount": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "records": 0,
+            "token_quota": null
+          },
+          "missing": {
+            "records": 0,
+            "token_quota": null
+          },
+          "self-reported": {
+            "amount": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "records": 0,
+            "token_quota": null
+          }
+        },
+        "budget": {
+          "cost": null,
+          "tokens": null
+        },
+        "cache_savings": null,
+        "consumed": {
+          "amount": null,
+          "from": {},
+          "source": null,
+          "tokens": null
+        },
+        "currency": "USD",
+        "galley_id": "g-shaped",
+        "pricing_versions": [],
+        "sources": [
+          ".codepress/product/galleys/g-shaped/galley.md"
+        ]
+      },
+      {
+        "anomalies": [],
+        "basis": {
+          "actual": {
+            "amount": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "records": 0,
+            "token_quota": null
+          },
+          "estimated": {
+            "amount": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "records": 0,
+            "token_quota": null
+          },
+          "missing": {
+            "records": 0,
+            "token_quota": null
+          },
+          "self-reported": {
+            "amount": null,
+            "cache_creation_tokens": null,
+            "cache_read_tokens": null,
+            "records": 0,
+            "token_quota": null
+          }
+        },
+        "budget": {
+          "cost": null,
+          "tokens": null
+        },
+        "cache_savings": null,
+        "consumed": {
+          "amount": null,
+          "from": {},
+          "source": null,
+          "tokens": null
+        },
+        "currency": "USD",
+        "galley_id": "g-verify",
+        "pricing_versions": [],
+        "sources": [
+          ".codepress/product/galleys/g-verify/galley.md"
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "depends_on": "s1",
+        "galley_id": "g-build",
+        "slug_id": "s2",
+        "sources": [
+          ".codepress/product/galleys/g-build/slugs/s2.md"
+        ]
+      }
+    ],
+    "executions": [
+      {
+        "by_usage_source": {
+          "estimated": 1,
+          "missing": 1
+        },
+        "executions": 2,
+        "galley_id": "g-build",
+        "human_interventions": 0,
+        "items": [
+          {
+            "agent_id": "test-engineer",
+            "cache_read_tokens": null,
+            "compactions": null,
+            "cost": 0.012,
+            "cost_basis": "estimated",
+            "ended_at": null,
+            "engine": "eng1",
+            "execution_id": "ex2",
+            "human_interventions": 0,
+            "mode": null,
+            "model": "claude-opus-5-5",
+            "slug_id": "s2",
+            "sources": [
+              "executions.jsonl#ex2"
+            ],
+            "started_at": "2026-11-06T10:00:00Z",
+            "status": null,
+            "thread": "main",
+            "token_quota": null,
+            "tool_calls": null,
+            "tool_failures": null,
+            "usage_source": "estimated"
+          },
+          {
+            "agent_id": null,
+            "cache_read_tokens": null,
+            "compactions": null,
+            "cost": null,
+            "cost_basis": "missing",
+            "ended_at": null,
+            "engine": "eng1",
+            "execution_id": "ex3",
+            "human_interventions": null,
+            "mode": null,
+            "model": null,
+            "slug_id": "s1",
+            "sources": [
+              "executions.jsonl#ex3"
+            ],
+            "started_at": null,
+            "status": null,
+            "thread": "main",
+            "token_quota": null,
+            "tool_calls": null,
+            "tool_failures": null,
+            "usage_source": "missing"
+          }
+        ],
+        "sources": [
+          "executions.jsonl#ex2",
+          "executions.jsonl#ex3"
+        ],
+        "token_quota": null
+      },
+      {
+        "by_usage_source": {
+          "native": 1
+        },
+        "executions": 1,
+        "galley_id": "g-done",
+        "human_interventions": 1,
+        "items": [
+          {
+            "agent_id": "implementation-engineer",
+            "cache_read_tokens": 50000,
+            "compactions": null,
+            "cost": 0.204,
+            "cost_basis": "actual",
+            "ended_at": null,
+            "engine": "eng1",
+            "execution_id": "ex1",
+            "human_interventions": 1,
+            "mode": null,
+            "model": "claude-opus-5-5",
+            "slug_id": "d1",
+            "sources": [
+              "executions.jsonl#ex1"
+            ],
+            "started_at": "2026-11-05T10:00:00Z",
+            "status": null,
+            "thread": "main",
+            "token_quota": 10000,
+            "tool_calls": null,
+            "tool_failures": null,
+            "usage_source": "native"
+          }
+        ],
+        "sources": [
+          "executions.jsonl#ex1"
+        ],
+        "token_quota": 10000
+      }
+    ],
+    "findings": [
+      {
+        "category": "rework",
+        "class": "dedupe-missing",
+        "corrected": true,
+        "galley_id": "g-done",
+        "id": "F1",
+        "rework_cost": null,
+        "severity": "medium",
+        "slug_id": null,
+        "source": "agent",
+        "sources": [
+          ".codepress/product/galleys/g-done/review.md#F1"
+        ]
+      }
+    ],
+    "galleys": [
+      {
+        "acceptance": {
+          "ticked": 0,
+          "total": 1
+        },
+        "approved": false,
+        "blocked_by": [
+          "acs_ticked",
+          "signals_present"
+        ],
+        "days_since_activity": null,
+        "dir": "g-build",
+        "domain": null,
+        "findings": {
+          "errors": 1,
+          "warnings": 1
+        },
+        "id": "g-build",
+        "last_activity": null,
+        "legacy": false,
+        "needs": "agent",
+        "next_action": "Move to verifying (run `codepress check g-build` first).",
+        "raw_status": "building",
+        "retired_status": false,
+        "slugs": {
+          "building": 0,
+          "closed": 2,
+          "dropped": 0,
+          "open": 0,
+          "total": 2
+        },
+        "sources": [
+          ".codepress/product/galleys/g-build/galley.md"
+        ],
+        "stalled": false,
+        "status": "building",
+        "title": "g-build"
+      },
+      {
+        "acceptance": {
+          "ticked": 0,
+          "total": 1
+        },
+        "approved": false,
+        "blocked_by": [],
+        "days_since_activity": null,
+        "dir": "g-done",
+        "domain": null,
+        "findings": {
+          "errors": 6,
+          "warnings": 0
+        },
+        "id": "g-done",
+        "last_activity": null,
+        "legacy": false,
+        "needs": "none",
+        "next_action": null,
+        "raw_status": "done",
+        "retired_status": false,
+        "slugs": {
+          "building": 0,
+          "closed": 1,
+          "dropped": 0,
+          "open": 0,
+          "total": 1
+        },
+        "sources": [
+          ".codepress/product/galleys/g-done/galley.md"
+        ],
+        "stalled": false,
+        "status": "done",
+        "title": "g-done"
+      },
+      {
+        "acceptance": {
+          "ticked": 0,
+          "total": 1
+        },
+        "approved": true,
+        "blocked_by": [],
+        "days_since_activity": null,
+        "dir": "g-shaped",
+        "domain": null,
+        "findings": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "id": "g-shaped",
+        "last_activity": null,
+        "legacy": false,
+        "needs": "agent",
+        "next_action": "Split into slugs if the work has parts, or move to building as one unit.",
+        "raw_status": "shaped",
+        "retired_status": false,
+        "slugs": {
+          "building": 0,
+          "closed": 0,
+          "dropped": 0,
+          "open": 0,
+          "total": 0
+        },
+        "sources": [
+          ".codepress/product/galleys/g-shaped/galley.md"
+        ],
+        "stalled": false,
+        "status": "shaped",
+        "title": "g-shaped"
+      },
+      {
+        "acceptance": {
+          "ticked": 0,
+          "total": 1
+        },
+        "approved": false,
+        "blocked_by": [
+          "evidence",
+          "independent_review",
+          "learned_md"
+        ],
+        "days_since_activity": null,
+        "dir": "g-verify",
+        "domain": null,
+        "findings": {
+          "errors": 3,
+          "warnings": 0
+        },
+        "id": "g-verify",
+        "last_activity": null,
+        "legacy": false,
+        "needs": "agent",
+        "next_action": "Cite the proof in review.md under \"## Evidence\".",
+        "raw_status": "verifying",
+        "retired_status": false,
+        "slugs": {
+          "building": 0,
+          "closed": 1,
+          "dropped": 0,
+          "open": 0,
+          "total": 1
+        },
+        "sources": [
+          ".codepress/product/galleys/g-verify/galley.md"
+        ],
+        "stalled": false,
+        "status": "verifying",
+        "title": "g-verify"
+      }
+    ],
+    "knowledge": {
+      "concepts": {
+        "count": 0,
+        "sources": []
+      },
+      "current_state": {
+        "present": false,
+        "sources": []
+      },
+      "decisions": {
+        "count": 0,
+        "sources": []
+      },
+      "patterns": {
+        "count": 0,
+        "sources": []
+      },
+      "signals": {
+        "count": 1,
+        "sources": [
+          ".codepress/knowledge/signals/2026-11-08-token-bloat.md"
+        ]
+      }
+    },
+    "loops": {
+      "delivery": {
+        "galleys_by_status": {
+          "building": 1,
+          "done": 1,
+          "shaped": 1,
+          "verifying": 1
+        },
+        "sources": [
+          ".codepress/product/galleys/g-build/galley.md",
+          ".codepress/product/galleys/g-done/galley.md",
+          ".codepress/product/galleys/g-shaped/galley.md",
+          ".codepress/product/galleys/g-verify/galley.md"
+        ]
+      },
+      "learning": {
+        "candidates": {},
+        "findings": 1,
+        "signals": 1,
+        "sources": [
+          ".codepress/knowledge/signals/2026-11-08-token-bloat.md",
+          ".codepress/product/galleys/g-done/review.md#F1"
+        ]
+      },
+      "optimisation": {
+        "adopted": 0,
+        "evaluated": 0,
+        "sources": []
+      }
+    },
+    "metrics": [
+      {
+        "basis": "actual",
+        "formula": "sum(actual cost of done galleys) / count(done galleys with actual cost)",
+        "id": "cost_per_verified_galley",
+        "sources": [
+          "executions.jsonl#ex1"
+        ],
+        "value": 0.204
+      },
+      {
+        "basis": "verification tickets",
+        "formula": "done galleys verified on their first ticket / done galleys with tickets",
+        "id": "first_pass_verification_rate",
+        "sources": [
+          ".codepress/product/galleys/g-done/review.md",
+          "verifications.jsonl#tk1"
+        ],
+        "value": 1.0
+      },
+      {
+        "basis": "structured findings",
+        "formula": "findings with category rework or a rework cost / closed slugs",
+        "id": "rework_rate",
+        "sources": [
+          ".codepress/product/galleys/g-done/review.md#F1"
+        ],
+        "value": 0.25
+      },
+      {
+        "basis": "no done galley with created and activity dates",
+        "formula": "mean(last activity - created) over done galleys",
+        "id": "average_cycle_time_days",
+        "sources": [],
+        "value": null
+      },
+      {
+        "basis": "telemetry",
+        "formula": "human interventions / executions (typed user turns; approximate)",
+        "id": "human_intervention_rate",
+        "sources": [
+          "executions.jsonl#ex2",
+          "executions.jsonl#ex3",
+          "executions.jsonl#ex1"
+        ],
+        "value": 0.333
+      },
+      {
+        "basis": "needs 2+ done galleys with priced telemetry",
+        "formula": "per done galley: actual cost x (1 + findings); a trend needs 2+ galleys",
+        "id": "quality_adjusted_cost_trend",
+        "sources": [
+          "executions.jsonl#ex1"
+        ],
+        "value": null
+      }
+    ],
+    "patterns": [],
+    "pending": [
+      {
+        "action": "Move to verifying (run `codepress check g-build` first).",
+        "blocked_by": [
+          "acs_ticked",
+          "signals_present"
+        ],
+        "galley_id": "g-build",
+        "needs": "agent",
+        "needs_human": false,
+        "sources": [
+          ".codepress/product/galleys/g-build/galley.md"
+        ]
+      },
+      {
+        "action": "Split into slugs if the work has parts, or move to building as one unit.",
+        "blocked_by": [],
+        "galley_id": "g-shaped",
+        "needs": "agent",
+        "needs_human": false,
+        "sources": [
+          ".codepress/product/galleys/g-shaped/galley.md"
+        ]
+      },
+      {
+        "action": "Cite the proof in review.md under \"## Evidence\".",
+        "blocked_by": [
+          "evidence",
+          "independent_review",
+          "learned_md"
+        ],
+        "galley_id": "g-verify",
+        "needs": "agent",
+        "needs_human": false,
+        "sources": [
+          ".codepress/product/galleys/g-verify/galley.md"
+        ]
+      }
+    ],
+    "signals": [
+      {
+        "category": "cost",
+        "galley_id": "g-done",
+        "id": "sig-2026-11-08-a",
+        "sources": [
+          ".codepress/knowledge/signals/2026-11-08-token-bloat.md"
+        ],
+        "status": "open",
+        "type": null
+      }
+    ],
+    "slugs": [
+      {
+        "acceptance": {
+          "ticked": 1,
+          "total": 1
+        },
+        "autonomy": null,
+        "galley_id": "g-build",
+        "risk": "low",
+        "slug_id": "s1",
+        "sources": [
+          ".codepress/product/galleys/g-build/slugs/s1.md"
+        ],
+        "status": "closed",
+        "tier": null
+      },
+      {
+        "acceptance": {
+          "ticked": 1,
+          "total": 1
+        },
+        "autonomy": null,
+        "galley_id": "g-build",
+        "risk": "high",
+        "slug_id": "s2",
+        "sources": [
+          ".codepress/product/galleys/g-build/slugs/s2.md"
+        ],
+        "status": "closed",
+        "tier": null
+      },
+      {
+        "acceptance": {
+          "ticked": 1,
+          "total": 1
+        },
+        "autonomy": null,
+        "galley_id": "g-done",
+        "risk": null,
+        "slug_id": "d1",
+        "sources": [
+          ".codepress/product/galleys/g-done/slugs/d1.md"
+        ],
+        "status": "closed",
+        "tier": null
+      },
+      {
+        "acceptance": {
+          "ticked": 1,
+          "total": 1
+        },
+        "autonomy": null,
+        "galley_id": "g-verify",
+        "risk": null,
+        "slug_id": "v1",
+        "sources": [
+          ".codepress/product/galleys/g-verify/slugs/v1.md"
+        ],
+        "status": "closed",
+        "tier": null
+      }
+    ],
+    "verification": [
+      {
+        "galley_id": "g-build",
+        "sources": [
+          ".codepress/product/galleys/g-build/galley.md"
+        ],
+        "tickets": 0,
+        "verified_agent": null,
+        "verified_by": null,
+        "verified_on": null,
+        "verified_session": null
+      },
+      {
+        "galley_id": "g-done",
+        "sources": [
+          ".codepress/product/galleys/g-done/review.md",
+          "verifications.jsonl#tk1"
+        ],
+        "tickets": 1,
+        "verified_agent": null,
+        "verified_by": "eng2",
+        "verified_on": "2026-11-07",
+        "verified_session": null
+      },
+      {
+        "galley_id": "g-shaped",
+        "sources": [
+          ".codepress/product/galleys/g-shaped/galley.md"
+        ],
+        "tickets": 0,
+        "verified_agent": null,
+        "verified_by": null,
+        "verified_on": null,
+        "verified_session": null
+      },
+      {
+        "galley_id": "g-verify",
+        "sources": [
+          ".codepress/product/galleys/g-verify/galley.md"
+        ],
+        "tickets": 0,
+        "verified_agent": null,
+        "verified_by": null,
+        "verified_on": null,
+        "verified_session": null
+      }
+    ]
+  },
+  "data_quality": [],
+  "filters": {
+    "galley": null,
+    "section": null,
+    "since": null
+  },
+  "generated": "<ts>",
+  "schema_version": 1,
+  "scope": "instance"
+}

@@ -1,0 +1,99 @@
+{
+  "name": "claude-code",
+  "manifest": ".claude/codepress-adapter.json",
+  "copy": [
+    [
+      "skills",
+      ".claude/skills"
+    ],
+    [
+      "agents",
+      ".claude/agents"
+    ],
+    [
+      "rules",
+      ".claude/rules"
+    ],
+    [
+      "commands",
+      ".claude/commands"
+    ],
+    [
+      "hooks",
+      ".claude/hooks/codepress"
+    ],
+    [
+      "CLAUDE.md.template",
+      "CLAUDE.md"
+    ]
+  ],
+  "merge_json": [
+    [
+      "settings.json",
+      ".claude/settings.json"
+    ]
+  ],
+  "telemetry": {
+    "engine": "claude",
+    "provider": "anthropic",
+    "transcript_reader": "transcript.py"
+  },
+  "dispatch": {
+    "engine": "claude",
+    "command": [
+      "claude",
+      "-p"
+    ]
+  },
+  "guard": {
+    "engine": "claude",
+    "write_tools": {
+      "Write": "file_path",
+      "Edit": "file_path",
+      "MultiEdit": "file_path",
+      "NotebookEdit": "notebook_path"
+    },
+    "shell_tools": {
+      "Bash": "command"
+    },
+    "read_tools": [
+      "Read",
+      "Grep",
+      "Glob",
+      "LS",
+      "NotebookRead",
+      "WebSearch",
+      "WebFetch",
+      "TodoWrite",
+      "Task",
+      "Agent",
+      "ToolSearch",
+      "Skill"
+    ],
+    "output": {
+      "deny": {
+        "hookSpecificOutput": {
+          "hookEventName": "PreToolUse",
+          "permissionDecision": "deny",
+          "permissionDecisionReason": "{reason}"
+        }
+      },
+      "ask": {
+        "hookSpecificOutput": {
+          "hookEventName": "PreToolUse",
+          "permissionDecision": "ask",
+          "permissionDecisionReason": "{reason}"
+        }
+      },
+      "warn": {
+        "systemMessage": "{reason}"
+      }
+    },
+    "error_exit": 2,
+    "protected": [
+      ".claude/settings.json",
+      ".claude/settings.local.json",
+      ".claude/hooks/**"
+    ]
+  }
+}

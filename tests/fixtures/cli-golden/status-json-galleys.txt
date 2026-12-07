@@ -1,0 +1,152 @@
+{
+  "generated": "<ts>",
+  "galleys": [
+    {
+      "id": "g-build",
+      "dir": "g-build",
+      "title": "g-build",
+      "status": "building",
+      "raw_status": "building",
+      "retired_status": false,
+      "legacy": false,
+      "domain": null,
+      "approved": false,
+      "slugs": {
+        "total": 2,
+        "open": 0,
+        "building": 0,
+        "closed": 2,
+        "dropped": 0
+      },
+      "acceptance": {
+        "total": 1,
+        "ticked": 0
+      },
+      "last_activity": null,
+      "days_since_activity": <n>null,
+      "stalled": false,
+      "next_action": "Move to verifying (run `codepress check g-build` first).",
+      "needs": "agent",
+      "blocked_by": [
+        "acs_ticked",
+        "signals_present"
+      ],
+      "findings": {
+        "errors": 1,
+        "warnings": 1
+      }
+    },
+    {
+      "id": "g-done",
+      "dir": "g-done",
+      "title": "g-done",
+      "status": "done",
+      "raw_status": "done",
+      "retired_status": false,
+      "legacy": false,
+      "domain": null,
+      "approved": false,
+      "slugs": {
+        "total": 1,
+        "open": 0,
+        "building": 0,
+        "closed": 1,
+        "dropped": 0
+      },
+      "acceptance": {
+        "total": 1,
+        "ticked": 0
+      },
+      "last_activity": null,
+      "days_since_activity": <n>null,
+      "stalled": false,
+      "next_action": null,
+      "needs": "none",
+      "blocked_by": [],
+      "findings": {
+        "errors": 6,
+        "warnings": 0
+      }
+    },
+    {
+      "id": "g-shaped",
+      "dir": "g-shaped",
+      "title": "g-shaped",
+      "status": "shaped",
+      "raw_status": "shaped",
+      "retired_status": false,
+      "legacy": false,
+      "domain": null,
+      "approved": true,
+      "slugs": {
+        "total": 0,
+        "open": 0,
+        "building": 0,
+        "closed": 0,
+        "dropped": 0
+      },
+      "acceptance": {
+        "total": 1,
+        "ticked": 0
+      },
+      "last_activity": null,
+      "days_since_activity": <n>null,
+      "stalled": false,
+      "next_action": "Split into slugs if the work has parts, or move to building as one unit.",
+      "needs": "agent",
+      "blocked_by": [],
+      "findings": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    {
+      "id": "g-verify",
+      "dir": "g-verify",
+      "title": "g-verify",
+      "status": "verifying",
+      "raw_status": "verifying",
+      "retired_status": false,
+      "legacy": false,
+      "domain": null,
+      "approved": false,
+      "slugs": {
+        "total": 1,
+        "open": 0,
+        "building": 0,
+        "closed": 1,
+        "dropped": 0
+      },
+      "acceptance": {
+        "total": 1,
+        "ticked": 0
+      },
+      "last_activity": null,
+      "days_since_activity": <n>null,
+      "stalled": false,
+      "next_action": "Cite the proof in review.md under \"## Evidence\".",
+      "needs": "agent",
+      "blocked_by": [
+        "evidence",
+        "independent_review",
+        "learned_md"
+      ],
+      "findings": {
+        "errors": 3,
+        "warnings": 0
+      }
+    }
+  ],
+  "summary": {
+    "by_status": {
+      "building": 1,
+      "done": 1,
+      "shaped": 1,
+      "verifying": 1
+    },
+    "total": 4,
+    "needs_human": 0,
+    "stalled": 0
+  }
+}
+exit=0

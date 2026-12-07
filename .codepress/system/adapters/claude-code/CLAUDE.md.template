@@ -1,0 +1,7 @@
+# CLAUDE.md
+
+This project is run with CodePress. The operating manual is @.codepress/system/AGENTS.md
+
+- Current state and the next action: `codepress status`.
+- Workflows are skills: `/shape`, `/split`, `/build`, `/verify`, `/learn`, `/signal`, `/status`.
+- Lifecycle rules live in `.codepress/system/schema/lifecycle.yaml`; `codepress lint` enforces them.

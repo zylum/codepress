@@ -1,0 +1,242 @@
+# Telemetry records v1 — written and enforced by lib/telemetry.py.
+#
+# Local-first: every record lives under telemetry.path (default .codepress/telemetry/,
+# gitignored). Records hold metadata only. The write function rejects any key not
+# listed here for its kind, and any key on the never-persist floor at any depth.
+# Unknown values are null — never 0. A 0 means "observed, and there were none".
+#
+# Files under telemetry.path:
+#   instance.json              random instance id (never a username or hostname)
+#   context.json               current work context (galley, slug, source)
+#   events/YYYY-MM-DD.jsonl    kind: event      — one per hook call       (retention.events)
+#   ledger.jsonl               kind: ledger     — one per observed fact,   (retention.executions)
+#                                                 deduped by (session_id, fact, key)
+#   executions.jsonl           kind: execution  — derived from the ledger on every ingest
+#   audit.jsonl                kind: audit      — prune / purge / override entries (retention.audit)
+#   ingest-state.json          byte offsets of transcripts already read
+#   checkpoint.json            CP03: work context saved at PreCompact (no content), restored at SessionStart
+#   costs.jsonl (CP05), receipts/ (CP08, never pruned), shared/ (CP07, committed), outbox/ (CP08)
+#   evals.jsonl                kind: eval       — CP09 benchmark attempts (not pruned; `telemetry purge` leaves them)
+
+schema_version: 1
+
+# The fixed floor. Config `telemetry.never-persist` may add names; it can never remove these.
+never-persist:
+  - prompt
+  - message
+  - message_content
+  - content
+  - transcript
+  - source_code
+  - diff
+  - tool_input
+  - tool_output
+  - tool_response
+  - env
+  - environment
+  - secrets
+  - cwd
+  - description
+  - text
+  - thinking
+
+usage: [input_tokens, output_tokens, cache_read_tokens, cache_creation_tokens, reasoning_tokens]
+
+records:
+  event:
+    summary: One hook call. Only these fields are ever read from the hook input.
+    fields:
+      - schema_version
+      - kind
+      - at
+      - event
+      - session_id
+      - transcript_path
+      - agent_type
+      - start_source
+      - end_reason
+      - compact_trigger
+      - galley_id
+      - slug_id
+      - context_source
+      - engine
+      - estimate
+      - mode
+      - ticket
+      - call_id
+  ledger:
+    summary: >
+      One fact observed in a transcript or event — usage for one message, one tool call,
+      one tool failure, one human prompt, one compaction, one API error, a session start or end, or a
+      reported estimate. Attribution is stamped when the fact is first seen and never changes.
+    facts: [usage, tool_call, tool_failure, human, compaction, error, session, end, estimate]
+    fields:
+      - schema_version
+      - kind
+      - fact
+      - key
+      - session_id
+      - thread
+      - agent_id
+      - engine
+      - provider
+      - model
+      - at
+      - galley_id
+      - slug_id
+      - context_source
+      - usage
+      - mode
+      - ticket
+  execution:
+    summary: >
+      One (session, thread, galley, slug) run. execution_id is a stable hash of those plus the
+      instance id, so re-ingesting gives the same id. reasoning_tokens is a subset of
+      output_tokens, not an addition to it.
+    fields:
+      - schema_version
+      - kind
+      - instance_id
+      - execution_id
+      - session_id
+      - thread
+      - galley_id
+      - slug_id
+      - engine
+      - agent_id
+      - provider
+      - model
+      - started_at
+      - ended_at
+      - status
+      - usage
+      - usage_source
+      - messages
+      - tool_calls
+      - tool_failures
+      - human_interventions
+      - compactions
+      - errors
+      - retries
+      - data_quality
+      - mode
+      - ticket
+    usage_source: [native, estimated, missing]
+    status: [open, ended]
+  cost:
+    summary: >
+      One pricing of one execution (written by lib/costs.py to costs.jsonl, append-only).
+      Repricing never edits a record: a new pricing version or changed usage appends a record
+      whose `supersedes` names the previous cost_id; reports read the latest per execution.
+      basis is actual (native usage, priced), estimated (estimated usage, priced) or missing
+      (usage or price unknown — amounts are null, never 0). Amounts are in `currency`.
+      token_quota is input + output (D5); cache tokens are billed in amounts, not in the quota.
+    fields:
+      - schema_version
+      - kind
+      - at
+      - cost_id
+      - execution_id
+      - galley_id
+      - slug_id
+      - session_id
+      - thread
+      - engine
+      - agent_id
+      - provider
+      - model
+      - mode
+      - pricing_version
+      - currency
+      - basis
+      - usage
+      - token_quota
+      - amounts
+      - cache_savings
+      - data_quality
+      - supersedes
+      - usage_key
+    basis: [actual, estimated, missing]
+  verification:
+    summary: >
+      A verification ticket issued by `codepress verify` (written by lib/routing.py to
+      verifications.jsonl): the galley, the verifier engine, and the spec and artefact paths
+      given to it. A session whose hooks carry CODEPRESS_VERIFY_TICKET records `mode: verify`
+      and the ticket, which the done gate uses as evidence of an independent-context session.
+    fields: [schema_version, kind, at, galley_id, ticket, engine, mode, inputs]
+  receipt:
+    summary: >
+      One publishing outcome (CP08), appended to receipts/<adapter>.jsonl and kept indefinitely (D7).
+      Metadata only — never any payload content. The latest record per receipt_id is its state.
+      previewed and confirmed are terminal; any other status holds its window from pruning.
+    fields:
+      - schema_version
+      - kind
+      - receipt_id
+      - at
+      - adapter
+      - destination
+      - record_id
+      - status
+      - payload_sha256
+      - idempotency_key
+      - window_from
+      - window_to
+      - reason
+      - refs
+    status: [previewed, spooled, sent, confirmed, conflict, failed, revoked, retracted]
+  eval:
+    summary: >
+      One scored attempt at a benchmark (CP09, lib/evaluate.py), appended to evals.jsonl. It reuses the
+      read model's cost, finding and verification shapes; benchmark_sha is the sha256 of the benchmark
+      spec, and compare refuses records with different ones. Unknown is null and named in data_quality.
+    fields:
+      - schema_version
+      - kind
+      - eval_id
+      - at
+      - benchmark_id
+      - benchmark_kind
+      - benchmark_sha
+      - config
+      - galley_id
+      - correctness
+      - acceptance
+      - verification
+      - findings
+      - cost
+      - cycle_time_days
+      - rework
+      - interventions
+      - data_quality
+  audit:
+    summary: A content-free record of a retention action or override.
+    fields:
+      - schema_version
+      - kind
+      - at
+      - action
+      - status
+      - galley_id
+      - before
+      - counts
+      - held
+      - refs
+      - by
+      - reason
+      - slug_id
+      - session_id
+      - engine
+      - tool
+      - path
+      - command_sha
+      - rule
+      - decision
+      - override_id
+      - expires
+      - call_id
+      - budget_pct
+      - budget_limit
+    # action: prune | purge | override | override-used | guard | budget (CP03). A guard entry records
+    # the decision (deny | ask | warn), the rule, the tool, and a project-relative path or the sha256 of
+    # a shell command — never the command text or any tool input.

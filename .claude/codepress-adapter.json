@@ -1,0 +1,148 @@
+{
+  "adapter": "claude-code",
+  "manifest_version": 1,
+  "files": {
+    ".claude/skills/build/SKILL.md": "c58fcd96b2051a749fd4da263ece7c89c6ade0dbe38af07c4c5d201aa4d39cbf",
+    ".claude/skills/learn/SKILL.md": "f9e672bf4a77c1da85356ff4d5eba3df7c4c64a397d223cc73169f39719f22e0",
+    ".claude/skills/shape/SKILL.md": "616425c0e47bd028c0dc92022911d6b738d5e400cd0e57fd181aaf3a7b05a139",
+    ".claude/skills/signal/SKILL.md": "38d0e352593f98b4f62ad3c9063c78ba89012338a7ddec2d8c3a18bc1ca3bcf5",
+    ".claude/skills/split/SKILL.md": "3acd34bb92662660a68c611ed72415496b5079fa470d58b877410ee621847eaa",
+    ".claude/skills/status/SKILL.md": "97eb9fbd7746ad4ee11b9b2dc1edb64ae801afd886fd1a3adcca7acfbb158ea9",
+    ".claude/skills/verify/SKILL.md": "055beb702541f12d8b8058b96635cc7edcfee4a70bb82185580ad838852c5ad3",
+    ".claude/agents/README.md": "694ed938874c4d4ef693ef45bfe8a422f594ed5792d138f71d07edd8cc230b70",
+    ".claude/rules/codepress-artefacts.md": "cd603ef7d60083e8d86e210b6d769f06a2f7c4ffab4dc5eadad2340bde697c49",
+    ".claude/commands/build.md": "64899ee75d98bae7b001199cbde8d966a068ff6dd92527822494b8c425b384a5",
+    ".claude/commands/learn.md": "5d0279fc7b33d73c171f743b016f066aecbc7a047efef52b2e827ea2e076adda",
+    ".claude/commands/shape.md": "028abcc1bf37b3094c46e3a5a8bad6aa41f144b38e1550233878168a62c46789",
+    ".claude/commands/signal.md": "ce13ca2e82700fcd8ddeb3c6b3b68479996f81b0354bd5456b5e4ca240445068",
+    ".claude/commands/split.md": "c61fcdcc4966886681b23cbc4653e759a345e388fed2ca577b25f01c6807d703",
+    ".claude/hooks/codepress/lib.sh": "094c25a3b09a6d81579c7d69089ab5a9cb4b1aacbe267f79927c9e981163fbda",
+    ".claude/hooks/codepress/post-tool-use.sh": "d52acf0a5a5fd4fcb16cdd5a7f454ff031b783ec5a498e4fcb6dff5d6915d3a8",
+    ".claude/hooks/codepress/pre-compact.sh": "42fecbf0771a250a3ec9d79a9fdb3965057bf1e2c647d00ffc218ff27858f309",
+    ".claude/hooks/codepress/pre-tool-use.sh": "28abc353deddb5874b55adaca4875f18a66d72da24b04e260d513b532aaeaead",
+    ".claude/hooks/codepress/session-end.sh": "6cde1dea100dbc3145a84a1d04b8987cdfc183d97b1c205d5fbec0b8231cd580",
+    ".claude/hooks/codepress/session-start.sh": "74963e14c60131c728a9bc7e46a55ef8dfb67e07b4f2f869e8b68424f62c0c73",
+    ".claude/hooks/codepress/statusline.sh": "3dd0be375d775f93dfe66d32961277a6fad8c08a1dbb600976e05f4de0e53ca5",
+    ".claude/hooks/codepress/stop.sh": "50f07021d54bed219e15e2c26ff57330f27753aae0b76767691181ad76873507",
+    ".claude/hooks/codepress/user-prompt-submit.sh": "7a4ebd23abe9ec5874aa415befe13f043b2fd3c2f54e79aa05a22971c4742faa",
+    ".claude/agents/implementation-engineer.md": "d5988ac305e714d33ae3088880b5350a5a0aa341e5ae820685d2ca2f405a7dd9",
+    ".claude/agents/knowledge-engineer.md": "98790dc1975ae0936e538a381c64eba7022100243ec0f1e672dcec733a3ddd68",
+    ".claude/agents/product-analyst.md": "e5d9003e56d9daa4a8f7e06da03d5f4ac81cc6670cec4015fa95161254860712",
+    ".claude/agents/security-reviewer.md": "c5aa0d82e2d9675478d31445556c4749d36b3131db3e7a91ab90b2eb5ca1c112",
+    ".claude/agents/solution-architect.md": "1d64c7b4eb8cb55a83e8b152873bd6941ca8904a58b6b8da88dc499d4110907c",
+    ".claude/agents/test-engineer.md": "a30b35de8de7cf3591e5e5efb082a705a942d4b8cac051dfe8a0269d8ae51bbd"
+  },
+  "merged": {
+    ".claude/settings.json": {
+      "hooks": {
+        "SessionStart": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/codepress/session-start.sh",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "UserPromptSubmit": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/codepress/user-prompt-submit.sh",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "PreToolUse": [
+          {
+            "matcher": "*",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/codepress/pre-tool-use.sh",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "PostToolUse": [
+          {
+            "matcher": "*",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/codepress/post-tool-use.sh",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "Stop": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/codepress/stop.sh",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "PreCompact": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/codepress/pre-compact.sh",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "SessionEnd": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/codepress/session-end.sh",
+                "timeout": 10
+              }
+            ]
+          }
+        ]
+      },
+      "permissions": {
+        "allow": [
+          "Bash(codepress status *)",
+          "Bash(codepress lint *)",
+          "Bash(codepress check *)",
+          "Bash(codepress galley list)",
+          "Bash(./codepress status *)",
+          "Bash(./codepress lint *)",
+          "Bash(./codepress check *)",
+          "Bash(./codepress galley list)"
+        ],
+        "ask": [
+          "Bash(codepress galley approve *)",
+          "Bash(./codepress galley approve *)",
+          "Bash(git push *)"
+        ],
+        "deny": [
+          "Read(./.env)",
+          "Read(./.env.*)",
+          "Bash(git push --force *)",
+          "Bash(git push -f *)"
+        ]
+      },
+      "statusLine": {
+        "type": "command",
+        "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/codepress/statusline.sh",
+        "padding": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,561 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "codepress/observe.schema.json",
+  "title": "CodePress read model envelope v1",
+  "description": "Output of `codepress observe --json`. Additive changes keep schema_version 1; removing or renaming a field bumps it. Unknown values are null, never 0. sources[] entries are a project-relative path (optionally #id) or <telemetry file>#<id>.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated",
+    "scope",
+    "filters",
+    "coverage",
+    "data_quality",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "generated": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "instance",
+        "repository",
+        "published"
+      ]
+    },
+    "filters": {
+      "type": "object",
+      "properties": {
+        "galley": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "since": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "section": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "complete",
+        "instances_expected",
+        "instances_present",
+        "missing"
+      ],
+      "properties": {
+        "complete": {
+          "type": "boolean"
+        },
+        "instances_expected": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "instances_present": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "data_quality": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "data_instance": {
+      "type": "object",
+      "properties": {
+        "galleys": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "status",
+              "next_action",
+              "needs",
+              "sources"
+            ],
+            "properties": {
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "slugs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "galley_id",
+              "slug_id",
+              "status",
+              "sources"
+            ],
+            "properties": {
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "galley_id",
+              "slug_id",
+              "depends_on",
+              "sources"
+            ],
+            "properties": {
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "pending": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "galley_id",
+              "action",
+              "needs",
+              "needs_human",
+              "sources"
+            ],
+            "properties": {
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "executions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "galley_id",
+              "executions",
+              "by_usage_source",
+              "token_quota",
+              "sources"
+            ],
+            "properties": {
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "execution_id",
+                    "usage_source",
+                    "token_quota",
+                    "cost",
+                    "cost_basis",
+                    "sources"
+                  ],
+                  "properties": {
+                    "sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "costs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "galley_id",
+              "budget",
+              "consumed",
+              "basis",
+              "sources"
+            ],
+            "properties": {
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "verification": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "galley_id",
+              "verified_by",
+              "tickets",
+              "sources"
+            ],
+            "properties": {
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "galley_id",
+              "id",
+              "category",
+              "severity",
+              "source",
+              "sources"
+            ],
+            "properties": {
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "signals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "category",
+              "sources"
+            ],
+            "properties": {
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "status",
+              "sources"
+            ],
+            "properties": {
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "knowledge": {
+          "type": "object"
+        },
+        "loops": {
+          "type": "object",
+          "properties": {
+            "delivery": {
+              "type": "object",
+              "required": [
+                "sources"
+              ]
+            },
+            "learning": {
+              "type": "object",
+              "required": [
+                "sources"
+              ]
+            },
+            "optimisation": {
+              "type": "object",
+              "required": [
+                "sources"
+              ]
+            }
+          }
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "formula",
+              "value",
+              "basis",
+              "sources"
+            ],
+            "properties": {
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "data_repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "galleys": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "galley_id",
+              "instances",
+              "sources",
+              "partial"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "galley_id": {
+                "type": "string"
+              },
+              "slug_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "agent_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "model": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tokens": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "cost": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "executions": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "verification": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "findings": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "instances": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "partial": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "data_published": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "galleys": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "galley_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "galley_id": {
+                "type": "string"
+              },
+              "slug_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "agent_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "model": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tokens": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "cost": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "executions": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "verification": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "findings": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "galley",
+            "slug"
+          ]
+        }
+      }
+    }
+  }
+}

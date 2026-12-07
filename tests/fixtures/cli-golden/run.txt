@@ -1,0 +1,8 @@
+Next pending action:
+  release+learn  g-verify
+  Galley 'g-verify' review done, ready to release, capture knowledge, and mark done
+
+Engine dispatch:
+  Engine: claude  →  skills/release.md  (galley: g-verify)
+  Engine: claude  →  skills/review.md  (galley: g-verify)
+exit=1
