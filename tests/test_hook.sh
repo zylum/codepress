@@ -168,4 +168,10 @@ rc=0
 out=$(cd "$wt" && git add -A && git commit -q -m "add beta from a fresh worktree" 2>&1) || rc=$?
 eq "a commit from a fresh worktree passes lint AND the test gate, no flags" "$rc" "0"
 
+# git exports GIT_INDEX_FILE / GIT_DIR to hooks; a gate must not inherit them
+d=$(mk_project)
+printf 'codepress-version: %s\n\nverify:\n  test: test -z "$GIT_INDEX_FILE$GIT_DIR$GIT_AUTHOR_EMAIL$GIT_AUTHOR_DATE"\n' "$CP_VERSION" > "$d/.codepress/system/codepress.md"
+hook_run "$d" GIT_INDEX_FILE=/nonexistent/index GIT_DIR=/nonexistent/.git GIT_AUTHOR_EMAIL=a@b.test GIT_AUTHOR_DATE=@1 CODEPRESS_HOOK_GATES=test
+eq "gates run without git's hook variables (index, dir, author identity)" "$RC" "0"
+
 summary

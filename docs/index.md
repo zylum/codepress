@@ -7,7 +7,7 @@ title: CodePress
 
 <div class="codepress-hero">
 
-# Shape the work. Verify it independently. Keep what it taught you.
+<h1>Shape the work. Verify it independently. Keep what it taught you.</h1>
 
 <div class="sub">
 CodePress is a delivery operating system for teams that work with AI agents. It is a small CLI and a folder of

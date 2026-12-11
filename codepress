@@ -2052,8 +2052,14 @@ cmd_hook_run() {
       echo "  ⚠️  $gate — no command in $(resolve_config); skipped"
       continue
     fi
+    # Git exports GIT_INDEX_FILE, GIT_DIR, the author identity and friends to its hooks. A gate (e.g. a
+    # test suite that makes its own scratch repositories) must not inherit them, or its git calls hit
+    # this repo or sign every scratch commit with this commit's author.
     set +e
-    out=$(bash -c "$cmd" 2>&1)
+    out=$(env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX -u GIT_COMMON_DIR \
+      -u GIT_OBJECT_DIRECTORY -u GIT_ALTERNATE_OBJECT_DIRECTORIES -u GIT_CONFIG_PARAMETERS \
+      -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_AUTHOR_DATE \
+      -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL -u GIT_COMMITTER_DATE bash -c "$cmd" 2>&1)
     rc=$?
     set -e
     if [[ "$rc" -eq 0 ]]; then

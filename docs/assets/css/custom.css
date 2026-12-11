@@ -162,3 +162,26 @@
   margin: 1rem 0 1.5rem;
   font-size: 0.95rem;
 }
+
+/* ── compact theme banner: identity bar, not a second hero ── */
+.page-header { padding: 1.1rem 1rem !important; }
+.page-header .project-name { font-size: 1.35rem !important; margin: 0 !important; }
+.page-header .project-tagline { font-size: 0.95rem !important; margin: 0.2rem 0 0 !important; opacity: 0.85; }
+.page-header .btn { display: none !important; }
+
+/* ── grouped secondary navigation ── */
+.tab-nav { gap: 0.25rem 1.5rem; align-items: center; padding-bottom: 0.25rem; }
+.tab-nav .nav-group { display: inline-flex; flex-wrap: wrap; align-items: center; }
+.tab-nav .nav-label {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  color: #6a737d; margin-right: 0.25rem;
+}
+.tab-nav a { padding: 0.35rem 0.6rem; }
+
+/* ── home hero ── */
+.codepress-hero { padding: 2rem 0 1.5rem; }
+.codepress-hero h1 { color: #24292e; border: 0; line-height: 1.25; }
+@media (max-width: 42em) {
+  .codepress-hero h1 { font-size: 1.7rem; }
+  .tab-nav { justify-content: flex-start; }
+}

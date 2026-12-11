@@ -1,15 +1,19 @@
 <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
-<div class="page-nav">
+<nav class="page-nav">
 {%- for item in site.nav.main -%}
   <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="primary-nav"{% endif %}>{{ item.title }}</a>
 {%- endfor -%}
-</div>
-<div class="tab-nav">
-{%- for item in site.nav.more -%}
-  {%- if item.url contains "://" -%}
-  <a href="{{ item.url }}">{{ item.title }}</a>
-  {%- else -%}
+</nav>
+<nav class="tab-nav">
+  <span class="nav-group"><span class="nav-label">Optional</span>
+  {%- for item in site.nav.optional -%}
   <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="active-tab"{% endif %}>{{ item.title }}</a>
-  {%- endif -%}
-{%- endfor -%}
-</div>
+  {%- endfor -%}
+  </span>
+  <span class="nav-group"><span class="nav-label">Beta</span>
+  {%- for item in site.nav.beta -%}
+  <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="active-tab"{% endif %}>{{ item.title }}</a>
+  {%- endfor -%}
+  </span>
+  <span class="nav-group"><a href="{{ '/references.html' | relative_url }}"{% if page.url == '/references.html' %} class="active-tab"{% endif %}>References</a></span>
+</nav>

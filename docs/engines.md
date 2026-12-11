@@ -118,7 +118,7 @@ verification-approved-by: <human, required at critical risk>
 Each line says how the criterion was verified: `pass-test`, `pass-agent`, `pass-human`, an `exception` with a
 reason and `approved-by:`, `not-verified` or `fail`. Only the passes and approved exceptions let a galley close, and
 a bare `pass` is refused. Every manual or unticked slug criterion needs its own `<slug-id>/ACn:` line, so a galley
-cannot close over an unmet slug. The full table is in [the verify skill](../.codepress/system/skills/verify.md).
+cannot close over an unmet slug. The full table is in [the verify skill](https://github.com/zylum/codepress/blob/main/.codepress/system/skills/verify.md).
 
 ### How independent is independent enough?
 

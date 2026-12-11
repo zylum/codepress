@@ -5,7 +5,7 @@ url: "https://zylum.github.io"
 theme: jekyll-theme-cayman
 
 # Site navigation, rendered on every page by _includes/nav.html.
-# `main` is the path most readers follow; `more` holds reference and optional pages.
+# `main` is the path most readers follow; `optional` and `beta` label the extra layers.
 nav:
   main:
     - { title: Home, url: / }
@@ -15,14 +15,14 @@ nav:
     - { title: Verification, url: /engines.html }
     - { title: Learning loop, url: /learning.html }
     - { title: Reference, url: /quick-reference.html }
-  more:
-    - { title: "Optional: Claude Code", url: /claude-code.html }
-    - { title: "Optional: Execution controls", url: /controls.html }
-    - { title: "Optional: Safe push", url: /safe-push.html }
-    - { title: "Optional: Telemetry", url: /telemetry.html }
-    - { title: "Optional: Costs", url: /costs.html }
-    - { title: "Beta: Read model", url: /observability.html }
-    - { title: "Beta: Evaluation", url: /evaluation.html }
-    - { title: "Beta: Interop", url: /interop.html }
-    - { title: "Beta, being removed: Publishing", url: /publishing.html }
-    - { title: References, url: /references.html }
+  optional:
+    - { title: Claude Code, url: /claude-code.html }
+    - { title: Controls, url: /controls.html }
+    - { title: Safe push, url: /safe-push.html }
+    - { title: Telemetry, url: /telemetry.html }
+    - { title: Costs, url: /costs.html }
+  beta:
+    - { title: Read model, url: /observability.html }
+    - { title: Evaluation, url: /evaluation.html }
+    - { title: Interop, url: /interop.html }
+    - { title: Publishing (being removed), url: /publishing.html }
