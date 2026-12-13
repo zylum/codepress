@@ -247,6 +247,7 @@ Usage:
                                   upgrade <n> keeps local edits · status <n> shows drift
   codepress statusline            One line of galley/slug context for a status bar
   codepress route <galley> [slug]  Engine, agents and models per slug [--json]; handoff <g> <s>
+  codepress context <galley> <slug>  Task context manifest: mandatory vs optional references [--json]
   codepress verify <galley>       Issue a verification ticket for engines.verifier [--run to dispatch]
   codepress pattern <cmd>         findings | analyse | list | approve <id> --by | reject <id>
   codepress costs <galley>        cost by slug, agent, engine, session (--json | --markdown)
@@ -2229,6 +2230,12 @@ cmd_route() {
   esac
 }
 
+# context <galley> <slug> [--json] [--max-optional N] — the task context manifest (references, not contents).
+cmd_context() {
+  [[ -n "${1:-}" && -n "${2:-}" && "${1:-}" != -* ]] || { echo "Usage: codepress context <galley> <slug> [--json] [--max-optional N]"; exit 1; }
+  run_lib_py context --root . "$@"
+}
+
 # verify <galley> [--run] — read engines.verifier, issue a ticket, print or dispatch with spec + artefacts only.
 cmd_verify() {
   [[ -n "${1:-}" ]] || { echo "Usage: codepress verify <galley> [--run]"; exit 1; }
@@ -2352,6 +2359,7 @@ case "${1:-}" in
   statusline) shift; cmd_statusline "$@" ;;
   telemetry) shift; cmd_telemetry "$@" ;;
   route) shift; cmd_route "$@" ;;
+  context) shift; cmd_context "$@" ;;
   verify) shift; cmd_verify "$@" ;;
   pattern) shift; cmd_pattern "$@" ;;
   costs) shift; cmd_costs "$@" ;;

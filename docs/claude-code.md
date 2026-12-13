@@ -105,3 +105,25 @@ The adapter connects Claude Code to [`codepress guard`](controls.html):
 
 To turn the guard off, set `controls: guard: off` in `codepress.md`. After upgrading from an older version, run
 `codepress adapter upgrade claude-code` to get these hooks.
+
+## Task context: `codepress context`
+
+```bash
+codepress context <galley> <slug>          # Markdown manifest
+codepress context <galley> <slug> --json   # same, for tools
+codepress context <galley> <slug> --max-optional 3
+```
+
+A slug is a self-contained task for a fresh agent. `context` prints what that agent should load, as **references,
+not contents**: path, kind, estimated tokens and why. It loads nothing itself.
+
+- **Mandatory:** the slug, its galley, the `## Evidence` of slugs it depends on, and knowledge it names
+  explicitly (a `knowledge/...` path or a `[[wikilink]]`).
+- **Optional:** decisions, patterns and concepts matched by keyword (slug id, galley, domain, purpose against
+  file names, titles and `tags`/`domain` frontmatter), signals of the same galley, `current-state.md`, the build
+  procedure and the DoD. Matches are capped by `--max-optional` (default 5), best score first.
+- Also carried: constraints, acceptance lines, test files and the write scope (`paths:`).
+- Deterministic: the same files give byte-identical output. Token figures are `bytes / 4` **estimates**, and the
+  manifest includes the size of the generic reading order it replaces, for comparison.
+
+To make knowledge discoverable, name it from the slug's `## Context`, or give it `tags:` in its frontmatter.
