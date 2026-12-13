@@ -265,7 +265,7 @@ def parse_acs(text):
                     break
             else:
                 ac_id = ""
-            acs.append({"id": ac_id, "kind": kind, "payload": payload, "ticked": ticked})
+            acs.append({"id": ac_id, "kind": kind, "payload": payload, "ticked": ticked, "text": body})
     return acs
 
 

@@ -21,7 +21,7 @@
     ".claude/hooks/codepress/pre-compact.sh": "42fecbf0771a250a3ec9d79a9fdb3965057bf1e2c647d00ffc218ff27858f309",
     ".claude/hooks/codepress/pre-tool-use.sh": "28abc353deddb5874b55adaca4875f18a66d72da24b04e260d513b532aaeaead",
     ".claude/hooks/codepress/session-end.sh": "6cde1dea100dbc3145a84a1d04b8987cdfc183d97b1c205d5fbec0b8231cd580",
-    ".claude/hooks/codepress/session-start.sh": "74963e14c60131c728a9bc7e46a55ef8dfb67e07b4f2f869e8b68424f62c0c73",
+    ".claude/hooks/codepress/session-start.sh": "233c44872437933d5aa6c518130e33367d4a1790ee0b1b9d2f0036e4c50b45d8",
     ".claude/hooks/codepress/statusline.sh": "3dd0be375d775f93dfe66d32961277a6fad8c08a1dbb600976e05f4de0e53ca5",
     ".claude/hooks/codepress/stop.sh": "50f07021d54bed219e15e2c26ff57330f27753aae0b76767691181ad76873507",
     ".claude/hooks/codepress/user-prompt-submit.sh": "7a4ebd23abe9ec5874aa415befe13f043b2fd3c2f54e79aa05a22971c4742faa",
@@ -30,7 +30,8 @@
     ".claude/agents/product-analyst.md": "e5d9003e56d9daa4a8f7e06da03d5f4ac81cc6670cec4015fa95161254860712",
     ".claude/agents/security-reviewer.md": "c5aa0d82e2d9675478d31445556c4749d36b3131db3e7a91ab90b2eb5ca1c112",
     ".claude/agents/solution-architect.md": "1d64c7b4eb8cb55a83e8b152873bd6941ca8904a58b6b8da88dc499d4110907c",
-    ".claude/agents/test-engineer.md": "a30b35de8de7cf3591e5e5efb082a705a942d4b8cac051dfe8a0269d8ae51bbd"
+    ".claude/agents/test-engineer.md": "a30b35de8de7cf3591e5e5efb082a705a942d4b8cac051dfe8a0269d8ae51bbd",
+    ".claude/skills/inbox/SKILL.md": "1ae9b383502da4333a9e3f52681fd1688ac05bf588c3cadde97ec667a05dc335"
   },
   "merged": {
     ".claude/settings.json": {

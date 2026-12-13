@@ -327,6 +327,7 @@ h3{font-size:14px;margin:18px 0 6px}h5{font-size:13px;margin:10px 0 4px}.meta{co
 table{border-collapse:collapse;width:100%;background:var(--card);display:block;overflow-x:auto}
 th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
 .missing{color:var(--muted)}.warn{color:var(--warn);font-size:12px}.empty{color:var(--muted)}
+.card{border:1px solid #8884;border-radius:6px;padding:4px 12px;margin:8px 0}.cmd{user-select:all;cursor:pointer}
 .banner{padding:8px 12px;margin:6px 0;border-radius:6px}.banner.partial{background:var(--warnbg);color:var(--warn)}
 .banner.stale{background:var(--badbg);color:var(--bad)}.banner.info{background:var(--infobg);color:var(--info)}
 .drill{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:10px 0}
@@ -335,12 +336,40 @@ ul.src{margin:0;padding-left:16px}code{font-size:12px}.note{color:var(--muted);f
 """
 
 
-def render(env, now=None):
+def load_inbox(root):
+    """The inbox cards for this project, or None when they cannot be read (the panel then says so)."""
+    try:
+        sys.path.insert(0, HERE)
+        import inbox
+        return inbox.build(root)
+    except Exception:
+        return None
+
+
+def view_inbox(box):
+    if box is None:
+        return '<p class="empty">Inbox unavailable for this view.</p>'
+    if not box.get("items"):
+        return '<p class="empty">Nothing needs you.</p>'
+    cards = []
+    for i in box["items"]:
+        acs = "".join("<li>%s</li>" % e(a) for a in i.get("acceptance") or [])
+        cards.append('<section class="card"><h3>%s · %s <small>[%s]</small></h3><p>%s</p>%s%s'
+                     '<p>Run (click to select): <code class="cmd">%s</code></p></section>'
+                     % (e(i["kind"].upper()), link("g", i["galley"], i["galley"]), e(i["status"]), e(i.get("why") or ""),
+                        "<p>Problem: %s</p>" % e(i["problem"]) if i.get("problem") else "",
+                        "<ul>%s</ul>" % acs if acs else "", e(i["command"])))
+    return "".join(cards)
+
+
+def render(env, now=None, inbox=None, with_inbox=False):
     d = env.get("data") or {}
     bn = "".join('<div class="banner %s" role="status">%s</div>' % (e(k), e(t)) for k, t in banners(env, now))
     views = [("delivery", "Delivery", view_delivery), ("execution", "Agent execution", view_execution),
              ("economics", "Economics", view_economics), ("quality", "Quality", view_quality),
              ("intelligence", "Intelligence", view_intelligence)]
+    if with_inbox:
+        views.insert(0, ("inbox", "Needs you", lambda _d: view_inbox(inbox)))
     nav = "".join('<a href="#%s">%s</a>' % (k, t) for k, t, _ in views) + '<a href="#portfolio">Drill-down</a>'
     body = "".join('<h2 id="%s">%s</h2>%s' % (k, t, f(d)) for k, t, f in views)
     return ("<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\">"
@@ -360,7 +389,7 @@ def serve(root, port):
                 self.send_error(404)
                 return
             try:
-                page, code = render(read_model(root)).encode(), 200
+                page, code = render(read_model(root), inbox=load_inbox(root), with_inbox=True).encode(), 200
             except Exception as ex:  # the read model failed: say so, never show zeros
                 page, code = ("<!doctype html><title>CodePress Dashboard</title><p>Read model unavailable: %s</p>"
                               % e(type(ex).__name__)).encode(), 503
@@ -389,7 +418,7 @@ def main(argv=None):
     root = os.path.abspath(a.root)
     if a.render or a.src:
         env = json.load(open(a.src)) if a.src else read_model(root)
-        sys.stdout.write(render(env))
+        sys.stdout.write(render(env, inbox=None if a.src else load_inbox(root), with_inbox=not a.src))
         return 0
     return serve(root, a.port)
 
