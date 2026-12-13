@@ -127,3 +127,21 @@ not contents**: path, kind, estimated tokens and why. It loads nothing itself.
   manifest includes the size of the generic reading order it replaces, for comparison.
 
 To make knowledge discoverable, name it from the slug's `## Context`, or give it `tags:` in its frontmatter.
+
+## Inbox: what needs you
+
+```bash
+codepress inbox            # cards: what is asked, the acceptance criteria, the exact command
+codepress inbox --json     # same, for tools
+codepress inbox --count    # just the number
+```
+
+It lists the galleys waiting on a human (an unapproved shape, a `confirm` or `stop` slug, verification) using the
+lifecycle's own "who acts next" rule. It is read-only: approving is still `codepress galley approve`, which Claude
+Code asks you to allow first.
+
+Three ways it reaches you, so it works where the status line does not render (such as Claude Desktop):
+
+- `/inbox` shows the cards in the chat and runs the action you pick.
+- The SessionStart hook tells Claude when something needs you, so it raises it at the start of a session.
+- The status line adds `⚑ N need you`.

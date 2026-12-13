@@ -2231,6 +2231,9 @@ cmd_route() {
 }
 
 # context <galley> <slug> [--json] [--max-optional N] — the task context manifest (references, not contents).
+# inbox [--json|--count] — galleys that need a human, as cards with the command to run (lib/inbox.py).
+cmd_inbox() { run_lib_py inbox --root . "$@"; }
+
 cmd_context() {
   [[ -n "${1:-}" && -n "${2:-}" && "${1:-}" != -* ]] || { echo "Usage: codepress context <galley> <slug> [--json] [--max-optional N]"; exit 1; }
   run_lib_py context --root . "$@"
@@ -2360,6 +2363,7 @@ case "${1:-}" in
   telemetry) shift; cmd_telemetry "$@" ;;
   route) shift; cmd_route "$@" ;;
   context) shift; cmd_context "$@" ;;
+  inbox) shift; cmd_inbox "$@" ;;
   verify) shift; cmd_verify "$@" ;;
   pattern) shift; cmd_pattern "$@" ;;
   costs) shift; cmd_costs "$@" ;;

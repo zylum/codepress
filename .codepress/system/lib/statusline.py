@@ -62,6 +62,13 @@ def line(root):
     s, sst = active_slug(schema, g, os.environ.get("CODEPRESS_SLUG"))
     if s is not None:
         out += " · %s [%s]" % (s.id, sst)
+    try:
+        import inbox  # noqa: E402 — sibling module
+        n = inbox.build(root)["count"]
+        if n:
+            out += " · \u2691 %d need%s you" % (n, "" if n != 1 else "s")
+    except Exception:
+        pass
     return out
 
 

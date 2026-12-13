@@ -32,6 +32,7 @@ codepress status --json --galleys [--stalled-after N]   # per-galley JSON state 
 codepress run [--all]               # dispatch the next (or every) pending action, with a confirm each
 codepress watch [seconds]           # watch .codepress/product/ and re-run (default 2s; needs fswatch)
 codepress statusline                # one line of galley/slug context for a status bar
+codepress inbox [--json|--count]    # what needs a human now, as cards with the command to run
 ```
 
 ## Galleys
