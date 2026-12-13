@@ -19,5 +19,17 @@ test_inbox() {
   has "inbox: --json is valid" "$(cd "$d" && "$CODEPRESS" inbox --json | python3 -c 'import json,sys;print(json.load(sys.stdin)["count"])')" "0"
 }
 
+test_dashboard_panel() {
+  local d html; d=$(mk_project)
+  mk_galley "$d" g1 shaped '' '- [ ] AC1 · check: true'
+  html=$(cd "$d" && "$CODEPRESS" dashboard --render)
+  has "dashboard: Needs you panel is shown" "$html" "Needs you"
+  has "dashboard: panel carries the approve command" "$html" "codepress galley approve g1"
+  lacks "dashboard: no script is introduced" "$html" "<script"
+  (cd "$d" && "$CODEPRESS" galley approve g1 --by tester >/dev/null)
+  has "dashboard: empty inbox says so" "$(cd "$d" && "$CODEPRESS" dashboard --render)" "Nothing needs you"
+}
+
 test_inbox
+test_dashboard_panel
 summary

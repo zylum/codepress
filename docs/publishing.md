@@ -118,5 +118,7 @@ It drills down Portfolio → Galley → Slug → Execution → Evidence by ancho
 Missing values show as "—", never 0. Partial sections, incomplete coverage, data-quality notes, filters, an
 old `generated` time and stalled galleys are each stated in a banner.
 
+The page opens with a "Needs you" panel (the `codepress inbox` cards, with the command to run; click it to select). It is not shown for `--from FILE`. The panel never approves anything.
+
 It is optional. Deleting `lib/dashboard.py` changes no other command, and `codepress dashboard` then says it
 is not installed.
